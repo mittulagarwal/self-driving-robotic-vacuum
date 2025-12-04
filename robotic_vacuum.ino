@@ -1,30 +1,183 @@
-# Self-Driving Robotic Vacuum Cleaner
+// Simple self-driving robotic vacuum example
+// Uses an ultrasonic sensor to avoid obstacles
 
-This project is my BCA/Bachelor graduation project: a small **autonomous robotic vacuum** that can move forward and avoid obstacles using an ultrasonic sensor.
+// Motor driver pins
+int ENA = 5;
+int IN1 = 6;
+int IN2 = 7;
+int ENB = 9;
+int IN3 = 10;
+int IN4 = 11;
 
-## Features
-- Moves forward automatically
-- Uses ultrasonic sensor to detect obstacles
-- Stops and turns when an obstacle is close
-- Built on Arduino with a motor driver and DC motors
+// Ultrasonic sensor pins
+int trigPin = 2;
+int echoPin = 3;
 
-## Hardware Used
-- Arduino (e.g. Uno / Nano)
-- L298N motor driver
-- 2 x DC motors + wheels
-- Ultrasonic sensor (HC-SR04)
-- Chassis + battery pack
+long duration;
+int distance;
 
-## How It Works
-1. The ultrasonic sensor measures distance in front of the robot.
-2. If distance > 20 cm → robot moves forward.
-3. If an obstacle is detected (< 20 cm) → robot stops and turns right, then continues.
+void setup() {
+  // Motor pins
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
 
-## Skills Demonstrated
-- Embedded C++ (Arduino)
-- Interfacing sensors and motor drivers
-- Basic robotics and obstacle avoidance logic
+  // Ultrasonic sensor pins
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
 
-## About Me
-I'm **Mittul Agarwal**, learning software development, IoT and full stack web development.  
-This project is part of my graduation and showcases my interest in robotics and automation.
+  stopMotors();
+  Serial.begin(9600);
+}
+
+void loop() {
+  distance = getDistance();
+  Serial.print("Distance: ");
+  Serial.println(distance);
+
+  if (distance < 20) {
+    // Obstacle very close → stop and turn
+    stopMotors();
+    delay(300);
+    turnRight();
+    delay(600);
+    stopMotors();
+  } else {
+    // Path is clear → move forward
+    moveForward();
+  }
+
+  delay(50);
+}
+
+int getDistance() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  int dist = duration * 0.034 / 2; // convert to cm
+  return dist;
+}
+
+void moveForward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 200);
+  analogWrite(ENB, 200);
+}
+
+void stopMotors() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+}
+
+void turnRight() {
+  // left wheel forward, right wheel backward
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 200);
+  analogWrite(ENB, 200);
+}
+// Simple self-driving robotic vacuum example
+// Uses an ultrasonic sensor to avoid obstacles
+
+// Motor driver pins
+int ENA = 5;
+int IN1 = 6;
+int IN2 = 7;
+int ENB = 9;
+int IN3 = 10;
+int IN4 = 11;
+
+// Ultrasonic sensor pins
+int trigPin = 2;
+int echoPin = 3;
+
+long duration;
+int distance;
+
+void setup() {
+  // Motor pins
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  // Ultrasonic sensor pins
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  stopMotors();
+  Serial.begin(9600);
+}
+
+void loop() {
+  distance = getDistance();
+  Serial.print("Distance: ");
+  Serial.println(distance);
+
+  if (distance < 20) {
+    // Obstacle very close → stop and turn
+    stopMotors();
+    delay(300);
+    turnRight();
+    delay(600);
+    stopMotors();
+  } else {
+    // Path is clear → move forward
+    moveForward();
+  }
+
+  delay(50);
+}
+
+int getDistance() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  int dist = duration * 0.034 / 2; // convert to cm
+  return dist;
+}
+
+void moveForward() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA, 200);
+  analogWrite(ENB, 200);
+}
+
+void stopMotors() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+}
+
+void turnRight() {
+  // left wheel forward, right wheel backward
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 200);
+  analogWrite(ENB, 200);
+}
+
