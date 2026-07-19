@@ -1,30 +1,52 @@
 # Self-Driving Robotic Vacuum Cleaner
 
-This project is my BCA/Bachelor graduation project: a small **autonomous robotic vacuum** that can move forward and avoid obstacles using an ultrasonic sensor.
+My BCA graduation project: an autonomous robotic vacuum that navigates forward and avoids obstacles using an ultrasonic sensor.
 
 ## Features
-- Moves forward automatically
-- Uses ultrasonic sensor to detect obstacles
-- Stops and turns when an obstacle is close
-- Built on Arduino with a motor driver and DC motors
+
+- Forward automatic movement
+- Obstacle detection via HC-SR04 ultrasonic sensor
+- Stop-and-turn obstacle avoidance
+- Built on Arduino with L298N motor driver
 
 ## Hardware Used
-- Arduino (e.g. Uno / Nano)
-- L298N motor driver
-- 2 x DC motors + wheels
-- Ultrasonic sensor (HC-SR04)
-- Chassis + battery pack
+
+- Arduino Uno/Nano
+- L298N Motor Driver
+- 2 × DC Motors + Wheels
+- HC-SR04 Ultrasonic Sensor
+- Chassis + Battery Pack
 
 ## How It Works
-1. The ultrasonic sensor measures distance in front of the robot.
+
+1. Ultrasonic sensor measures distance ahead.
 2. If distance > 20 cm → robot moves forward.
-3. If an obstacle is detected (< 20 cm) → robot stops and turns right, then continues.
+3. If obstacle < 20 cm → robot stops, turns right, then continues.
+
+## Pin Connections
+
+| Component | Arduino Pin |
+|-----------|-------------|
+| Motor ENA | 5 |
+| Motor IN1 | 6 |
+| Motor IN2 | 7 |
+| Motor ENB | 9 |
+| Motor IN3 | 10 |
+| Motor IN4 | 11 |
+| Ultrasonic TRIG | 2 |
+| Ultrasonic ECHO | 3 |
 
 ## Skills Demonstrated
-- Embedded C++ (Arduino)
-- Interfacing sensors and motor drivers
-- Basic robotics and obstacle avoidance logic
 
-## About Me
-I'm **Mittul Agarwal**, learning software development, IoT and full stack web development.  
-This project is part of my graduation and showcases my interest in robotics and automation.
+- Embedded C++ (Arduino)
+- Sensor interfacing
+- Motor driver control
+- Basic robotics / obstacle avoidance
+
+## Note
+
+For a more advanced version with servo-based scanning and suction motor control, see the [robotic-vacuum-cleaner](https://github.com/mittulagarwal/robotic-vacuum-cleaner) repository.
+
+## Author
+
+**Mittul Agarwal** — BCA Graduate | Data Specialist at YipitData
